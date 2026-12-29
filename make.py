@@ -16,6 +16,7 @@ from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 JST = timezone(timedelta(hours=9))
 KEEP_DAYS = 2
+MERCARI_DAYS = 3
 MIN_ITEMS = 10      # これより少なければ、ページの形が変わったとみなして使わない
 SHOPS = {
     "買取ルデヤ": {"url": os.environ.get("RUDEYA_URL", "https://kaitori-rudeya.com/category/detail/258"), "pages": False},
@@ -94,8 +95,8 @@ def key(s):
     return re.sub(r"\s+", "", unicodedata.normalize("NFKC", s or "")).lower()
 
 
-def build(table, hand, shops, now):
-    """平均を出す。shops = {店名: {at, items}}。店の価格がない商品だけ、手書きの予想価格を使う"""
+def build(table, hand, shops, now, mercari=(), nets=None):
+    """平均を出す。shops = {店名: {at, items}}。店の価格がない商品だけ、手書きの予想価格 → メルカリの手取り の順に使う"""
     rows, known, newest = [], set(), None
     fresh = {}
     for name, s in shops.items():
@@ -108,7 +109,10 @@ def build(table, hand, shops, now):
         cells = {}
         for name, items in fresh.items():
             found = [items[j] for j in t["jan"] if j in items]
-            if found:
+            if t.get("sum"):        # 店では別々に買い取る組（石けん＋スポンジ）は、全部そろったときだけ足す
+                if len(found) == len(t["jan"]):
+                    cells[name] = {"price": sum(x["price"] for x in found), "stopped": any(x["stopped"] for x in found)}
+            elif found:
                 cells[name] = next((x for x in found if not x["stopped"]), found[0])
         avg = round(sum(c["price"] for c in cells.values()) / len(cells)) if cells else None
         rows.append({**t, "avg": avg, "cells": cells, "from": "店" if avg else ""})
@@ -122,6 +126,17 @@ def build(table, hand, shops, now):
                 r["avg"], r["from"] = h["price"], "手書き"
         if not same:
             rows.append({"code": h.get("code", ""), "name": h["name"], "list": None, "jan": [], "avg": h["price"], "cells": {}, "from": "手書き"})
+    for m in mercari:       # mercari.py が1日1回書く手取り（直近3日間に売れた新品の平均 − 10% − 600円）
+        v = (nets or {}).get(m["name"])
+        if not v or not v.get("net") or v["net"] <= 0 or now - datetime.fromisoformat(v["at"]) > timedelta(days=MERCARI_DAYS):
+            continue
+        for code in m["code"]:
+            same = [r for r in rows if (code and r["code"] == code) or (not code and not r["code"] and key(r["name"]) == key(m["name"]))]
+            for r in same:
+                if not r["avg"]:
+                    r["avg"], r["from"] = v["net"], "メルカリ"
+            if not same:
+                rows.append({"code": code, "name": m["name"], "list": m["list"], "jan": [], "avg": v["net"], "cells": {}, "from": "メルカリ"})
     unknown = {}
     for name, items in fresh.items():
         for j, x in items.items():
@@ -170,10 +185,10 @@ def main():
                 print(f"{name}：読めませんでした（{type(e).__name__}: {str(e).splitlines()[0][:120]}）。" + ("前の価格を使います" if name in kept else ""))
         browser.close()
     save("shops.json", kept)
-    rows, unknown, count, newest = build(load("table.json", []), load("hand.json", []), kept, now)
+    rows, unknown, count, newest = build(load("table.json", []), load("hand.json", []), kept, now, load("mercari.json", []), load("mercari-avg.json", {}))
     if count:
         save("data.json", to_json(rows, newest))
-        print(f"相場表：{sum(1 for r in rows if r['avg'])} 件")
+        print(f"相場表：{sum(1 for r in rows if r['avg'])} 件（うちメルカリの手取り {sum(r['from'] == 'メルカリ' for r in rows)} 件）")
     else:
         print("店の価格が1つもないので、前の相場表を残します")
     for j, n in unknown.items():

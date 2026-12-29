@@ -1,0 +1,33 @@
+name: メルカリの手取りを更新
+on:
+  schedule:            # 日本時間 6:47 に1日1回だけ（世界標準時で書く）
+    - cron: '47 21 * * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 1商品だけ読み直すときの商品名（空なら全部）
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: mercari
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q playwright==1.63.0
+      - run: python mercari.py
+        env:
+          ONLY: ${{ inputs.only }}
+      - name: 結果を残す
+        if: always()
+        run: |
+          git add mercari-avg.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'メルカリの手取りを更新'
+          git pull -q --rebase
+          git push -q
