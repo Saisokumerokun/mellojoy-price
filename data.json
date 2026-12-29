@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T20:07:50",
+ "updated_at": "2026-12-29T20:14:12",
  "rows": [
   {
    "sku": "Z001-1",
@@ -868,6 +868,16 @@
    "official_price": 4400,
    "official_diff": 1300,
    "overall_median": 5700,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "B002",
+   "series": "",
+   "item": "誕生石ぬいぐるみマスコット",
+   "official_price": 3740,
+   "official_diff": 735,
+   "overall_median": 4475,
    "sold_30d": 0,
    "cells": {}
   }
