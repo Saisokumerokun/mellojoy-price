@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T18:41:45",
+ "updated_at": "2026-12-29T18:43:58",
  "rows": [
   {
    "sku": "Z001-1",
@@ -126,8 +126,8 @@
    "series": "",
    "item": "贅沢スフレ シーソルト M",
    "official_price": 2399,
-   "official_diff": 1601,
-   "overall_median": 4000,
+   "official_diff": 1101,
+   "overall_median": 3500,
    "sold_30d": 0,
    "cells": {}
   },
@@ -136,8 +136,8 @@
    "series": "",
    "item": "贅沢スフレ タロ芋 M",
    "official_price": 2399,
-   "official_diff": 1101,
-   "overall_median": 3500,
+   "official_diff": 1201,
+   "overall_median": 3600,
    "sold_30d": 0,
    "cells": {}
   },
@@ -166,8 +166,8 @@
    "series": "",
    "item": "ピザのお届け",
    "official_price": 2699,
-   "official_diff": 1801,
-   "overall_median": 4500,
+   "official_diff": 1551,
+   "overall_median": 4250,
    "sold_30d": 0,
    "cells": {}
   },
@@ -186,8 +186,8 @@
    "series": "",
    "item": "トーストつみつみシリーズ",
    "official_price": 2899,
-   "official_diff": 1601,
-   "overall_median": 4500,
+   "official_diff": 1101,
+   "overall_median": 4000,
    "sold_30d": 0,
    "cells": {}
   },
@@ -196,8 +196,8 @@
    "series": "",
    "item": "ミニランド",
    "official_price": 3598,
-   "official_diff": 902,
-   "overall_median": 4500,
+   "official_diff": 652,
+   "overall_median": 4250,
    "sold_30d": 0,
    "cells": {}
   },
@@ -226,8 +226,8 @@
    "series": "",
    "item": "空色の鯉物語",
    "official_price": 2599,
-   "official_diff": 401,
-   "overall_median": 3000,
+   "official_diff": -349,
+   "overall_median": 2250,
    "sold_30d": 0,
    "cells": {}
   },
@@ -266,8 +266,8 @@
    "series": "",
    "item": "ドーパミン王国シリーズ 第2弾",
    "official_price": 2999,
-   "official_diff": 701,
-   "overall_median": 3700,
+   "official_diff": 351,
+   "overall_median": 3350,
    "sold_30d": 0,
    "cells": {}
   },
@@ -276,8 +276,8 @@
    "series": "",
    "item": "メロジョイの日",
    "official_price": 2799,
-   "official_diff": 1701,
-   "overall_median": 4500,
+   "official_diff": 1451,
+   "overall_median": 4250,
    "sold_30d": 0,
    "cells": {}
   },
@@ -316,8 +316,8 @@
    "series": "",
    "item": "いちごショートケーキ ホール",
    "official_price": 2499,
-   "official_diff": 2001,
-   "overall_median": 4500,
+   "official_diff": 2551,
+   "overall_median": 5050,
    "sold_30d": 0,
    "cells": {}
   },
@@ -366,8 +366,8 @@
    "series": "",
    "item": "ダブルブレッド",
    "official_price": 2499,
-   "official_diff": 501,
-   "overall_median": 3000,
+   "official_diff": 751,
+   "overall_median": 3250,
    "sold_30d": 0,
    "cells": {}
   },
@@ -516,8 +516,8 @@
    "series": "",
    "item": "チョコレコード",
    "official_price": 2799,
-   "official_diff": 201,
-   "overall_median": 3000,
+   "official_diff": 451,
+   "overall_median": 3250,
    "sold_30d": 0,
    "cells": {}
   },
@@ -526,8 +526,8 @@
    "series": "",
    "item": "クリスマスジンジャーブレッドシリーズ",
    "official_price": 2799,
-   "official_diff": -299,
-   "overall_median": 2500,
+   "official_diff": -1049,
+   "overall_median": 1750,
    "sold_30d": 0,
    "cells": {}
   },
