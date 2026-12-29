@@ -1,0 +1,595 @@
+{
+ "updated_at": "2026-12-29T18:41:45",
+ "rows": [
+  {
+   "sku": "Z001-1",
+   "series": "",
+   "item": "贅沢スフレ プレーン L",
+   "official_price": 2599,
+   "official_diff": 1401,
+   "overall_median": 4000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z001-10",
+   "series": "",
+   "item": "贅沢スフレ プレーン L",
+   "official_price": 2599,
+   "official_diff": 1401,
+   "overall_median": 4000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z001-2",
+   "series": "",
+   "item": "贅沢スフレ ストロベリー L",
+   "official_price": 2599,
+   "official_diff": 1401,
+   "overall_median": 4000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z001-3",
+   "series": "",
+   "item": "贅沢スフレ 抹茶 L",
+   "official_price": 2599,
+   "official_diff": 1401,
+   "overall_median": 4000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z001-4",
+   "series": "",
+   "item": "贅沢スフレ シーソルト L",
+   "official_price": 2599,
+   "official_diff": 1401,
+   "overall_median": 4000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z001-5",
+   "series": "",
+   "item": "贅沢スフレ タロ芋 L",
+   "official_price": 2599,
+   "official_diff": 901,
+   "overall_median": 3500,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z001-6",
+   "series": "",
+   "item": "贅沢スフレ チョコ L",
+   "official_price": 2599,
+   "official_diff": 1401,
+   "overall_median": 4000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z072-2",
+   "series": "",
+   "item": "贅沢スフレ プレーン M",
+   "official_price": 2399,
+   "official_diff": 1601,
+   "overall_median": 4000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z072-5",
+   "series": "",
+   "item": "贅沢スフレ プレーン M",
+   "official_price": 2399,
+   "official_diff": 1601,
+   "overall_median": 4000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z072-7",
+   "series": "",
+   "item": "贅沢スフレ チョコ M",
+   "official_price": 2399,
+   "official_diff": 1601,
+   "overall_median": 4000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z072-8",
+   "series": "",
+   "item": "贅沢スフレ ストロベリー M",
+   "official_price": 2399,
+   "official_diff": 1601,
+   "overall_median": 4000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z072-10",
+   "series": "",
+   "item": "贅沢スフレ 抹茶 M",
+   "official_price": 2399,
+   "official_diff": 1601,
+   "overall_median": 4000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z072-9",
+   "series": "",
+   "item": "贅沢スフレ シーソルト M",
+   "official_price": 2399,
+   "official_diff": 1601,
+   "overall_median": 4000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z072-14",
+   "series": "",
+   "item": "贅沢スフレ タロ芋 M",
+   "official_price": 2399,
+   "official_diff": 1101,
+   "overall_median": 3500,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "A026",
+   "series": "",
+   "item": "クリームまみれ大福シリーズ",
+   "official_price": 2399,
+   "official_diff": 7601,
+   "overall_median": 10000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "A028",
+   "series": "",
+   "item": "キングオブバーガー",
+   "official_price": 2899,
+   "official_diff": 1601,
+   "overall_median": 4500,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "A030",
+   "series": "",
+   "item": "ピザのお届け",
+   "official_price": 2699,
+   "official_diff": 1801,
+   "overall_median": 4500,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "A032",
+   "series": "",
+   "item": "にぎにぎおにぎり",
+   "official_price": 2699,
+   "official_diff": 7301,
+   "overall_median": 10000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "A034",
+   "series": "",
+   "item": "トーストつみつみシリーズ",
+   "official_price": 2899,
+   "official_diff": 1601,
+   "overall_median": 4500,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "A035",
+   "series": "",
+   "item": "ミニランド",
+   "official_price": 3598,
+   "official_diff": 902,
+   "overall_median": 4500,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "A036",
+   "series": "",
+   "item": "トーストスティック、集合！",
+   "official_price": 2799,
+   "official_diff": 201,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "A037",
+   "series": "",
+   "item": "メロイアの暮らしの図鑑",
+   "official_price": 2699,
+   "official_diff": 301,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "A038",
+   "series": "",
+   "item": "空色の鯉物語",
+   "official_price": 2599,
+   "official_diff": 401,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "A039",
+   "series": "",
+   "item": "極み・鮨",
+   "official_price": 2899,
+   "official_diff": 1101,
+   "overall_median": 4000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "A040",
+   "series": "",
+   "item": "もこもこ山の野菜＆フルーツパーティー",
+   "official_price": 2799,
+   "official_diff": 701,
+   "overall_median": 3500,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "A041",
+   "series": "",
+   "item": "オー！ドーナツ",
+   "official_price": 2899,
+   "official_diff": 1601,
+   "overall_median": 4500,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "A042",
+   "series": "",
+   "item": "ドーパミン王国シリーズ 第2弾",
+   "official_price": 2999,
+   "official_diff": 701,
+   "overall_median": 3700,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "A043",
+   "series": "",
+   "item": "メロジョイの日",
+   "official_price": 2799,
+   "official_diff": 1701,
+   "overall_median": 4500,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z002",
+   "series": "",
+   "item": "バタースクイーズ",
+   "official_price": 1599,
+   "official_diff": 1401,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z002-1",
+   "series": "",
+   "item": "バタースクイーズ",
+   "official_price": 1499,
+   "official_diff": 1501,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z048-8",
+   "series": "",
+   "item": "いちごショートケーキ スライス",
+   "official_price": 2299,
+   "official_diff": 1701,
+   "overall_median": 4000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z048-10",
+   "series": "",
+   "item": "いちごショートケーキ ホール",
+   "official_price": 2499,
+   "official_diff": 2001,
+   "overall_median": 4500,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z050-1",
+   "series": "",
+   "item": "ベイビーバナナ",
+   "official_price": 2899,
+   "official_diff": 101,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z050-2",
+   "series": "",
+   "item": "メロンにゃん",
+   "official_price": 2899,
+   "official_diff": 101,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z050-3",
+   "series": "",
+   "item": "ホットドリアン",
+   "official_price": 2899,
+   "official_diff": 101,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z050-4",
+   "series": "",
+   "item": "スイートオレンジ",
+   "official_price": 2899,
+   "official_diff": 101,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z060-1",
+   "series": "",
+   "item": "ダブルブレッド",
+   "official_price": 2499,
+   "official_diff": 501,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z074-1",
+   "series": "",
+   "item": "クッキークラブ バニラ・スワール",
+   "official_price": 2399,
+   "official_diff": 601,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z074-6",
+   "series": "",
+   "item": "クッキークラブ バニラ・スワール",
+   "official_price": 2399,
+   "official_diff": 601,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z074-8",
+   "series": "",
+   "item": "クッキークラブ バニラ・スワール",
+   "official_price": 2399,
+   "official_diff": 601,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z074-4",
+   "series": "",
+   "item": "クッキークラブ クリーム・ブロッサム",
+   "official_price": 2399,
+   "official_diff": 601,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z074-5",
+   "series": "",
+   "item": "クッキークラブ クリーム・ブロッサム",
+   "official_price": 2399,
+   "official_diff": 601,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z074-9",
+   "series": "",
+   "item": "クッキークラブ クリーム・ブロッサム",
+   "official_price": 2399,
+   "official_diff": 601,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z076-2",
+   "series": "",
+   "item": "柴犬おしり",
+   "official_price": 2399,
+   "official_diff": 2601,
+   "overall_median": 5000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z078-1",
+   "series": "",
+   "item": "ふわふわ肉球ミルクパフ",
+   "official_price": 2499,
+   "official_diff": 501,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z079",
+   "series": "",
+   "item": "特濃牛乳アイス",
+   "official_price": 2599,
+   "official_diff": 1401,
+   "overall_median": 4000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": null,
+   "series": "",
+   "item": "プレミアム抹茶アイス",
+   "official_price": null,
+   "official_diff": null,
+   "overall_median": 4000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z080-1",
+   "series": "",
+   "item": "クリームわん",
+   "official_price": 2399,
+   "official_diff": 2101,
+   "overall_median": 4500,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z082-1",
+   "series": "",
+   "item": "バロック・ハートケーキ",
+   "official_price": 2399,
+   "official_diff": 1101,
+   "overall_median": 3500,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z085-1",
+   "series": "",
+   "item": "プリンクリームわん ミルクソルト",
+   "official_price": 2499,
+   "official_diff": 1001,
+   "overall_median": 3500,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z085-2",
+   "series": "",
+   "item": "プリンクリームわん キャラメルオリジナル",
+   "official_price": 2499,
+   "official_diff": 1001,
+   "overall_median": 3500,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z089-2",
+   "series": "",
+   "item": "チョコレコード",
+   "official_price": 2799,
+   "official_diff": 201,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z094",
+   "series": "",
+   "item": "クリスマスジンジャーブレッドシリーズ",
+   "official_price": 2799,
+   "official_diff": -299,
+   "overall_median": 2500,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z095-1",
+   "series": "",
+   "item": "クリスマスイブの大変身！",
+   "official_price": 2999,
+   "official_diff": 1,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z095-2",
+   "series": "",
+   "item": "ストッキングのクリームわん",
+   "official_price": 2999,
+   "official_diff": 1,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z097-1",
+   "series": "",
+   "item": "新年開運 スウォールマウス鏡餅",
+   "official_price": 2699,
+   "official_diff": 801,
+   "overall_median": 3500,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": "Z097-2",
+   "series": "",
+   "item": "新年開運 クリームわん鏡餅",
+   "official_price": 2699,
+   "official_diff": 801,
+   "overall_median": 3500,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": null,
+   "series": "",
+   "item": "プリンケーキ",
+   "official_price": null,
+   "official_diff": null,
+   "overall_median": 3000,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
+   "sku": null,
+   "series": "",
+   "item": "モメンドウフ",
+   "official_price": 2399,
+   "official_diff": 401,
+   "overall_median": 2800,
+   "sold_30d": 0,
+   "cells": {}
+  }
+ ]
+}
