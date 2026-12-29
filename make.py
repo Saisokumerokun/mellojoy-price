@@ -62,26 +62,32 @@ def parse(text):
 
 
 def read_shop(browser, shop):
-    """店の一覧ページを開いて、見えている文字を返す"""
+    """店の一覧ページを開いて、見えている文字から価格を拾う。ページが分かれている店は「対象商品：◯件」がそろうまで読む"""
     page = browser.new_page(locale="ja-JP", timezone_id="Asia/Tokyo")
-    texts = []
+    items, total = {}, None
     try:
-        n, last = 1, 1
-        while n <= last and n <= 10:
+        for n in range(1, 11):
             url = shop["url"] + (f"&page={n}" if n > 1 else "")
             res = page.goto(url, wait_until="domcontentloaded", timeout=45000)
             if res and res.status >= 400:
                 raise RuntimeError(f"店のサイトの返事 {res.status}")
-            if shop["pages"]:     # 「1 / 3」が出れば、その画面の商品がそろっている
-                page.wait_for_function("n => new RegExp('(^|\\\\n)\\\\s*' + n + ' / \\\\d+\\\\s*(\\\\n|$)').test(document.body.innerText)", arg=n, timeout=30000)
-                last = int(re.search(rf"(?:^|\n)\s*{n} / (\d+)\s*(?:\n|$)", page.inner_text("body")).group(1))
+            if shop["pages"]:     # 件数と商品の両方が出るまで待つ（画面の幅でページ送りの形が変わるので、そこは見ない）
+                page.wait_for_function("() => /対象商品[：:]\\s*\\d+\\s*件/.test(document.body.innerText) && /4[59]\\d{11}[\\s\\S]*?\\d\\s*円/.test(document.body.innerText)", timeout=30000)
             else:
-                page.wait_for_function("() => /円/.test(document.body.innerText)", timeout=30000)
-            texts.append(page.inner_text("body"))
-            n += 1
+                page.wait_for_function("() => /4[59]\\d{11}[\\s\\S]*?\\d\\s*円/.test(document.body.innerText)", timeout=30000)
+            text = page.inner_text("body")
+            before = len(items)
+            items.update({k: v for k, v in parse(text).items() if k not in items})
+            if not shop["pages"]:
+                break
+            total = int(re.search(r"対象商品[：:]\s*(\d+)\s*件", text).group(1))
+            if len(items) >= total or len(items) == before:
+                break
     finally:
         page.close()
-    return texts
+    if total and len(items) < total * 0.8:
+        raise RuntimeError(f"{total} 件のうち {len(items)} 件しか読めない")
+    return items
 
 
 def key(s):
@@ -154,9 +160,7 @@ def main():
         browser = p.chromium.launch(executable_path=exe) if exe else p.chromium.launch(channel="chrome")
         for name, shop in SHOPS.items():
             try:
-                items = {}
-                for text in read_shop(browser, shop):
-                    items.update(parse(text))
+                items = read_shop(browser, shop)
                 if len(items) < MIN_ITEMS:
                     raise RuntimeError(f"価格が {len(items)} 件しか見つからない")
                 kept[name] = {"at": now.isoformat(timespec="seconds"), "items": items}
