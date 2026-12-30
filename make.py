@@ -114,7 +114,7 @@ def build(table, hand, shops, now, mercari=(), nets=None):
                     cells[name] = {"price": sum(x["price"] for x in found), "stopped": any(x["stopped"] for x in found)}
             elif found:
                 cells[name] = next((x for x in found if not x["stopped"]), found[0])
-        avg = round(sum(c["price"] for c in cells.values()) / len(cells)) if cells else None
+        avg = round(sum(c["price"] for c in cells.values()) / len(cells)) * t.get("times", 1) if cells else None    # times：公式の1つに、買取店の1箱が何箱入っているか
         rows.append({**t, "avg": avg, "cells": cells, "from": "店" if avg else ""})
     count = sum(1 for r in rows if r["avg"])
     for h in hand:
