@@ -1,7 +1,8 @@
 name: メルカリの手取りを更新
 on:
-  schedule:            # 日本時間 6:47 に1日1回だけ（世界標準時で書く）
-    - cron: '47 21 * * *'
+  schedule:            # 遅れて届くのでたくさん入れておき、日本時間 4:00 をすぎて最初に届いた1回だけ動かす（when.py が決める。世界標準時で書く）
+    - cron: '12,52 15-23 * * *'
+    - cron: '12,52 0 * * *'
   workflow_dispatch:
     inputs:
       only:
@@ -9,6 +10,7 @@ on:
         required: false
 permissions:
   contents: write
+  actions: write     # 終わったあとに、相場表の更新を頼むため
 concurrency:
   group: mercari
 jobs:
@@ -17,12 +19,28 @@ jobs:
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q playwright==1.63.0
-      - run: python mercari.py
+        with:
+          ref: main
+      - uses: actions/cache/restore@v4      # 最後に読もうとした時刻（読めなかった日に、何度も読みに行かないため）
+        with:
+          path: tried.json
+          key: mercari-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: mercari-
+      - id: when
+        run: python when.py mercari
+      - if: steps.when.outputs.go == 'true' && !inputs.only
+        uses: actions/cache/save@v4
+        with:
+          path: tried.json
+          key: mercari-${{ github.run_id }}-${{ github.run_attempt }}
+      - if: steps.when.outputs.go == 'true'
+        run: pip install -q playwright==1.63.0
+      - if: steps.when.outputs.go == 'true'
+        run: python mercari.py
         env:
           ONLY: ${{ inputs.only }}
       - name: 結果を残す
-        if: always()
+        if: always() && steps.when.outputs.go == 'true'
         run: |
           git add mercari-avg.json
           git diff --cached --quiet && exit 0
@@ -31,3 +49,10 @@ jobs:
           git commit -qm 'メルカリの手取りを更新'
           git pull -q --rebase
           git push -q
+      - name: 相場表にも入れる（8時より前なら、朝の更新で入る）
+        if: always() && steps.when.outputs.go == 'true'
+        run: |
+          [[ "$(TZ=Asia/Tokyo date +%H%M)" > "0759" ]] || exit 0
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/price.yml/dispatches" -f ref=main
+        env:
+          GH_TOKEN: ${{ github.token }}

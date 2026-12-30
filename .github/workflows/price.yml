@@ -1,33 +1,50 @@
 name: 相場表を更新
 on:
-  schedule:            # 世界標準時で書く（日本時間 8:37 / 9:37 / 10:17 / 10:47 / 11:23）。混んでいると遅れることがある
-    - cron: '37 23 * * *'
-    - cron: '37 0 * * *'
-    - cron: '17 1 * * *'
-    - cron: '47 1 * * *'
-    - cron: '23 2 * * *'
+  # GitHub の予定は何時間も遅れて届いたり、届かなかったりする。そこで20分おきにたくさん入れておき、
+  # 届いたときに when.py が時刻を見て、日本時間 8:00〜11:50 の間に30分以上あけて更新する（ほかの時間に届いた分は、何もせず終わる）
+  schedule:            # 世界標準時で書く（日本時間 0:07〜11:47）
+    - cron: '7,27,47 15-23 * * *'
+    - cron: '7,27,47 0-2 * * *'
   workflow_dispatch:   # 「Run workflow」ボタンでも動く
   push:
     branches: [main]
-    paths: ['make.py', 'table.json', 'hand.json', '.github/workflows/price.yml']
+    paths: ['make.py', 'table.json', 'hand.json', 'when.py', '.github/workflows/price.yml']
 permissions:
   contents: write
-concurrency:
-  group: price
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency:
+      group: price
+    outputs:
+      hold: ${{ steps.when.outputs.hold }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/cache@v4      # 店ごとの前の価格。公開はしない
         with:
-          path: shops.json
-          key: shops-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: shops-
-      - run: pip install -q playwright==1.63.0
-      - run: python make.py
+          ref: main
+      - uses: actions/cache/restore@v4      # 店ごとの前の価格と、最後に読んだ時刻。公開はしない
+        with:
+          path: |
+            shops.json
+            tried.json
+          key: price-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: price-
+      - id: when
+        run: python when.py price
+      - if: steps.when.outputs.go == 'true'
+        run: pip install -q playwright==1.63.0
+      - if: steps.when.outputs.go == 'true'
+        run: python make.py
+      - if: always() && (steps.when.outputs.go == 'true' || steps.when.outputs.hold > 0)
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            shops.json
+            tried.json
+          key: price-${{ github.run_id }}-${{ github.run_attempt }}
       - name: 相場表を公開する
+        if: steps.when.outputs.go == 'true'
         run: |
           git add data.json
           git diff --cached --quiet && exit 0
@@ -36,3 +53,17 @@ jobs:
           git commit -qm '相場表を更新'
           git pull -q --rebase
           git push -q
+
+  # 朝に届いた1回だけが 10:45 まで待って、並び始める前にもう一度更新する
+  last:
+    needs: update
+    if: ${{ !cancelled() && needs.update.outputs.hold > 0 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    permissions:
+      actions: write
+    steps:
+      - run: sleep ${{ needs.update.outputs.hold }}
+      - run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/price.yml/dispatches" -f ref=main
+        env:
+          GH_TOKEN: ${{ github.token }}
