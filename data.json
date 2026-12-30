@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30T17:25:29",
+ "updated_at": "2026-12-30T17:27:32",
  "rows": [
   {
    "sku": "Z001-1",
@@ -686,8 +686,8 @@
    "series": "",
    "item": "大満足焼き餅",
    "official_price": 2499,
-   "official_diff": 1054,
-   "overall_median": 3553,
+   "official_diff": 886,
+   "overall_median": 3385,
    "sold_30d": 0,
    "cells": {}
   },
