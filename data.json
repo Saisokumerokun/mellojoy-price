@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30T12:42:10",
+ "updated_at": "2026-12-30T14:03:30",
  "rows": [
   {
    "sku": "Z001-1",
@@ -206,8 +206,8 @@
    "series": "",
    "item": "ミニランド",
    "official_price": 3598,
-   "official_diff": 652,
-   "overall_median": 4250,
+   "official_diff": 4902,
+   "overall_median": 8500,
    "sold_30d": 0,
    "cells": {}
   },
