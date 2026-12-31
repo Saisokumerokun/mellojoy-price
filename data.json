@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30T17:29:10",
+ "updated_at": "2026-12-31T10:46:46",
  "rows": [
   {
    "sku": "Z001-1",
@@ -682,12 +682,22 @@
    "cells": {}
   },
   {
+   "sku": "Z019-2",
+   "series": "",
+   "item": "お餅",
+   "official_price": 3740,
+   "official_diff": 3310,
+   "overall_median": 7050,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
    "sku": "Z053-1",
    "series": "",
    "item": "大満足焼き餅",
    "official_price": 2499,
-   "official_diff": 886,
-   "overall_median": 3385,
+   "official_diff": 766,
+   "overall_median": 3265,
    "sold_30d": 0,
    "cells": {}
   },
@@ -706,8 +716,8 @@
    "series": "",
    "item": "ダブルブレッド スノークラウド",
    "official_price": 2499,
-   "official_diff": 1422,
-   "overall_median": 3921,
+   "official_diff": 1509,
+   "overall_median": 4008,
    "sold_30d": 0,
    "cells": {}
   },
@@ -736,8 +746,8 @@
    "series": "",
    "item": "クリームクラウドミルフィーユ",
    "official_price": 2399,
-   "official_diff": 1481,
-   "overall_median": 3880,
+   "official_diff": 1383,
+   "overall_median": 3782,
    "sold_30d": 0,
    "cells": {}
   },
@@ -746,8 +756,8 @@
    "series": "",
    "item": "クリームクラウドミルフィーユ",
    "official_price": 2399,
-   "official_diff": 1481,
-   "overall_median": 3880,
+   "official_diff": 1383,
+   "overall_median": 3782,
    "sold_30d": 0,
    "cells": {}
   },
@@ -766,8 +776,8 @@
    "series": "",
    "item": "クッキークラブ おひげわんこ",
    "official_price": 2399,
-   "official_diff": 2842,
-   "overall_median": 5241,
+   "official_diff": 2765,
+   "overall_median": 5164,
    "sold_30d": 0,
    "cells": {}
   },
@@ -776,8 +786,8 @@
    "series": "",
    "item": "クッキークラブ おひげわんこ",
    "official_price": 2399,
-   "official_diff": 2842,
-   "overall_median": 5241,
+   "official_diff": 2765,
+   "overall_median": 5164,
    "sold_30d": 0,
    "cells": {}
   },
@@ -786,8 +796,8 @@
    "series": "",
    "item": "クッキークラブ おひげわんこ",
    "official_price": 2399,
-   "official_diff": 2842,
-   "overall_median": 5241,
+   "official_diff": 2765,
+   "overall_median": 5164,
    "sold_30d": 0,
    "cells": {}
   },
@@ -802,12 +812,22 @@
    "cells": {}
   },
   {
+   "sku": "Z028-4",
+   "series": "",
+   "item": "チーズベアー",
+   "official_price": 2299,
+   "official_diff": 1601,
+   "overall_median": 3900,
+   "sold_30d": 0,
+   "cells": {}
+  },
+  {
    "sku": "Z062",
    "series": "",
    "item": "バタークリームチーズ",
    "official_price": null,
    "official_diff": null,
-   "overall_median": 3240,
+   "overall_median": 3900,
    "sold_30d": 0,
    "cells": {}
   },
@@ -817,7 +837,7 @@
    "item": "濃厚チョコレートアイス",
    "official_price": null,
    "official_diff": null,
-   "overall_median": 5028,
+   "overall_median": 5047,
    "sold_30d": 0,
    "cells": {}
   },
@@ -827,17 +847,7 @@
    "item": "メロロマンス",
    "official_price": null,
    "official_diff": null,
-   "overall_median": 6278,
-   "sold_30d": 0,
-   "cells": {}
-  },
-  {
-   "sku": "A033",
-   "series": "",
-   "item": "なが〜いシリーズ",
-   "official_price": null,
-   "official_diff": null,
-   "overall_median": 2640,
+   "overall_median": 6477,
    "sold_30d": 0,
    "cells": {}
   },
@@ -846,8 +856,8 @@
    "series": "",
    "item": "ドカン！やきいも",
    "official_price": 2899,
-   "official_diff": 402,
-   "overall_median": 3301,
+   "official_diff": 382,
+   "overall_median": 3281,
    "sold_30d": 0,
    "cells": {}
   },
@@ -856,8 +866,8 @@
    "series": "",
    "item": "メロイアのんびりシリーズ",
    "official_price": 3594,
-   "official_diff": 1386,
-   "overall_median": 4980,
+   "official_diff": 1071,
+   "overall_median": 4665,
    "sold_30d": 0,
    "cells": {}
   },
@@ -876,8 +886,8 @@
    "series": "",
    "item": "誕生石ぬいぐるみマスコット",
    "official_price": 3740,
-   "official_diff": 640,
-   "overall_median": 4380,
+   "official_diff": 814,
+   "overall_median": 4554,
    "sold_30d": 0,
    "cells": {}
   }
