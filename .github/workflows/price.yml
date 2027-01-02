@@ -54,12 +54,12 @@ jobs:
           git pull -q --rebase
           git push -q
 
-  # 朝に届いた1回だけが 10:45 まで待って、並び始める前にもう一度更新する
+  # 朝 5:00 をすぎて最初に届いた1回が 10:45 まで待って、並び始める前にもう一度更新する
   last:
     needs: update
     if: ${{ !cancelled() && needs.update.outputs.hold > 0 }}
     runs-on: ubuntu-latest
-    timeout-minutes: 130
+    timeout-minutes: 355
     permissions:
       actions: write
     steps:

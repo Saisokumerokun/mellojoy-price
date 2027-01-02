@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 JST = timezone(timedelta(hours=9))
 OPEN, CLOSE = time(8, 0), time(11, 50)          # 相場表をこまめに更新する時間帯
 GAP = timedelta(minutes=30)                     # 店のページは、これより短い間隔で読まない
-HOLD_FROM, HOLD_TO = time(8, 45), time(10, 45)  # この間に届いた1回が待っていて、並び始める前の 10:45 にもう一度更新する
+HOLD_FROM, HOLD_TO = time(5, 0), time(10, 45)  # この間に届いた1回が待っていて、並び始める前の 10:45 にもう一度更新する
 MERCARI_FROM = time(4, 0)                       # メルカリは、この時刻をすぎて最初に届いた1回だけ
 
 
